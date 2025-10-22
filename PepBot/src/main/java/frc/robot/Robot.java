@@ -8,35 +8,34 @@ import edu.wpi.first.util.sendable.SendableRegistry;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.drive.MecanumDrive;
-import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 
-/** This is a demo program showing how to use Mecanum control with the MecanumDrive class. */
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+
+/**
+ * This is a demo program showing how to use Mecanum control with the
+ * MecanumDrive class.
+ */
 public class Robot extends TimedRobot {
-  private static final int kFrontLeftChannel = 2;
-  private static final int kRearLeftChannel = 3;
-  private static final int kFrontRightChannel = 1;
-  private static final int kRearRightChannel = 0;
-
-  private static final int kJoystickChannel = 0;
 
   private final MecanumDrive m_robotDrive;
   private final Joystick m_stick;
 
   /** Called once at the beginning of the robot program. */
   public Robot() {
-    PWMSparkMax frontLeft = new PWMSparkMax(kFrontLeftChannel);
-    PWMSparkMax rearLeft = new PWMSparkMax(kRearLeftChannel);
-    PWMSparkMax frontRight = new PWMSparkMax(kFrontRightChannel);
-    PWMSparkMax rearRight = new PWMSparkMax(kRearRightChannel);
+    SparkMax frontLeft = new SparkMax(Constants.kFrontLeftChannel, MotorType.kBrushless);
+    SparkMax rearLeft = new SparkMax(Constants.kRearLeftChannel, MotorType.kBrushless);
+    SparkMax frontRight = new SparkMax(Constants.kFrontRightChannel, MotorType.kBrushless);
+    SparkMax rearRight = new SparkMax(Constants.kRearRightChannel, MotorType.kBrushless);
 
     // Invert the right side motors.
     // You may need to change or remove this to match your robot.
-    frontRight.setInverted(true);
-    rearRight.setInverted(true);
+    // frontRight.setInverted(true);
+    // rearRight.setInverted(true);
 
     m_robotDrive = new MecanumDrive(frontLeft::set, rearLeft::set, frontRight::set, rearRight::set);
 
-    m_stick = new Joystick(kJoystickChannel);
+    m_stick = new Joystick(Constants.kJoystickChannel);
 
     SendableRegistry.addChild(m_robotDrive, frontLeft);
     SendableRegistry.addChild(m_robotDrive, rearLeft);
