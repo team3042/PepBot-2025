@@ -23,10 +23,10 @@ public class Robot extends TimedRobot {
 
   /** Called once at the beginning of the robot program. */
   public Robot() {
-    SparkMax frontLeft = new SparkMax(Constants.kFrontLeftChannel, MotorType.kBrushless);
-    SparkMax rearLeft = new SparkMax(Constants.kRearLeftChannel, MotorType.kBrushless);
-    SparkMax frontRight = new SparkMax(Constants.kFrontRightChannel, MotorType.kBrushless);
-    SparkMax rearRight = new SparkMax(Constants.kRearRightChannel, MotorType.kBrushless);
+    SparkMax frontLeft = new SparkMax(Constants.MotorIDs.frontLeftMotorID, MotorType.kBrushless);
+    SparkMax rearLeft = new SparkMax(Constants.MotorIDs.rearLeftMotorID, MotorType.kBrushless);
+    SparkMax frontRight = new SparkMax(Constants.MotorIDs.frontRightMotorID, MotorType.kBrushless);
+    SparkMax rearRight = new SparkMax(Constants.MotorIDs.rearRightMotorID, MotorType.kBrushless);
 
     // Invert the right side motors.
     // You may need to change or remove this to match your robot.
